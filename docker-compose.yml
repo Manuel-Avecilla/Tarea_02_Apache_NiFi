@@ -60,20 +60,21 @@ services:
       - minio_data:/data
 
   minio-init:
-    image: minio/mc:latest
+    image: cgr.dev/chainguard/minio:latest
     container_name: minio-init
     networks:
       - bigdata
     depends_on:
       - minio
+    restart: "no"
     entrypoint: >
       /bin/sh -c "
       echo 'Esperando a MinIO...';
-      until mc alias set hidrosur http://minio:9000 admin password123;
+      until mc --config-dir /tmp/.mc alias set hidrosur http://minio:9000 admin password123;
       do
         sleep 2;
       done;
-      mc mb --ignore-existing hidrosur/hidrosur-telemetria;
+      mc --config-dir /tmp/.mc mb --ignore-existing hidrosur/hidrosur-telemetria;
       echo 'Bucket hidrosur-telemetria creado correctamente.';
       "
 
