@@ -1,0 +1,11 @@
+drivers/*
+!drivers/.gitkeep
+
+entrada_json/*
+!entrada_json/.gitkeep
+
+errores/*
+!errores/.gitkeep
+
+hbase-conf/*
+!hbase-conf/.gitkeep
